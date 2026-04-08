@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROLL & MOLL</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>ROLL & MOLL</h2>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#" onclick="openMenu()">Menu</a>
+        <a href="#" onclick="openContact()">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <!-- USER AREA -->
+        <div id="userArea">
+            <button class="login" onclick="loginUser()">Login</button>
+            <button class="signup" onclick="openModal()">Sign Up</button>
+        </div>
+
+        <!-- CART -->
+        <div class="cart-icon" onclick="openCart()">
+            🛒 <span id="cartCount">0</span>
+        </div>
+
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>WELCOME TO <span>ROLL & MOLL</span></h1>
+        <p>Hot, fresh rolls & burgers made for every craving 🔥</p>
+
+        <div class="buttons">
+            <button class="primary">Order Now</button>
+            <button class="secondary" onclick="openMenu()">Explore Menu</button>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+    </div>
+</section>
+<section style="padding:60px;text-align:center;">
+    <h2>Why Choose Us?</h2>
+    <p>✔ Fresh Ingredients | ✔ Fast Delivery | ✔ Affordable Prices</p>
+</section>
+<!-- MENU MODAL -->
+<div id="menuModal" class="menu-modal">
+    <div class="menu-header">
+        <h2>Our Menu</h2>
+        <button onclick="closeMenu()">✖</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div id="signupModal" class="modal">
+    <div class="modal-content">
+        <h2>Sign Up</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+        <button onclick="confirmSignup()">Confirm</button>
+        <button onclick="closeModal()" class="close">Cancel</button>
+    </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <h2>Contact Us</h2>
+        <p>📞 +91 9876543210</p>
+        <p>📧 support@rollmoll.com</p>
+        <p>📍 Hyderabad, India</p>
+        <p> 9:00 AM to 11:00 PM Open</p>
+        <button onclick="closeContact()">Close</button>
+    </div>
+</div>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <h2>Your Cart</h2>
+        <ul id="cartList"></ul>
+        <h3 id="cartTotal"></h3>
+        <button class="primary" onclick="openCart()">Order Now</button>
+        <button onclick="closeCart()" class="close">Close</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="closeCart()">✖</button>
+    </div>
+
+    <ul id="cartList"></ul>
+    <h3 id="cartTotal"></h3>
+
+    <button class="primary" onclick="openPayment()">Order Now</button>
+</div>
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <h2>Select Payment</h2>
+
+        <label class="pay-option">
+            <input type="radio" name="pay" value="UPI">
+            <img src="https://cdn-icons-png.flaticon.com/512/825/825454.png">
+            <span>UPI</span>
+        </label>
+
+        <label class="pay-option">
+            <input type="radio" name="pay" value="Card">
+            <img src="https://cdn-icons-png.flaticon.com/512/633/633611.png">
+            <span>Card</span>
+        </label>
+
+        <label class="pay-option">
+            <input type="radio" name="pay" value="Cash">
+            <img src="https://cdn-icons-png.flaticon.com/512/2331/2331941.png">
+            <span>Cash on Delivery</span>
+        </label>
+
+        <button onclick="confirmPayment()">Confirm Payment</button>
+        <button onclick="closePayment()" class="close">Cancel</button>
+    </div>
+</div>
+
+<!-- BILL MODAL -->
+<div id="billModal" class="modal">
+    <div class="modal-content" id="billContent">
+        <h2>🧾 Order Bill</h2>
+        <div id="billItems"></div>
+        <h3 id="billTotal"></h3>
+        <p id="paymentMethod"></p>
+
+        <button onclick="closeBill()">Close</button>
+    </div>
+</div>
+</body>
+</html>
